@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyForge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        <h1>KeyForge</h1>
+      </div>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="password">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Password
+      </button>
+      <button class="tab" data-tab="secret">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Secret Key
+      </button>
+    </nav>
+
+    <!-- Password Generator Panel -->
+    <section id="password-panel" class="panel active">
+      <!-- Output Display -->
+      <div class="output-wrapper">
+        <div class="output-display" id="password-output">
+          <span class="output-text" id="password-text">Click Generate</span>
+          <div class="output-actions">
+            <button class="icon-btn copy-btn" id="copy-password" title="Copy to clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+            <button class="icon-btn refresh-btn" id="regenerate-password" title="Regenerate">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- Strength Bar -->
+        <div class="strength-bar">
+          <div class="strength-track">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+          <span class="strength-label" id="strength-label">—</span>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings">
+        <!-- Length Slider -->
+        <div class="setting-group">
+          <div class="setting-header">
+            <label for="password-length">Password Length</label>
+            <span class="badge" id="length-value">16</span>
+          </div>
+          <input type="range" id="password-length" min="4" max="128" value="16" class="slider">
+          <div class="range-labels">
+            <span>4</span>
+            <span>128</span>
+          </div>
+        </div>
+
+        <!-- Character Toggles -->
+        <div class="setting-group">
+          <label class="toggle-row">
+            <span class="toggle-label">Uppercase Letters (A-Z)</span>
+            <input type="checkbox" id="include-uppercase" checked>
+            <span class="toggle-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="toggle-row">
+            <span class="toggle-label">Lowercase Letters (a-z)</span>
+            <input type="checkbox" id="include-lowercase" checked>
+            <span class="toggle-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="toggle-row">
+            <span class="toggle-label">Numbers (0-9)</span>
+            <input type="checkbox" id="include-numbers" checked>
+            <span class="toggle-switch"></span>
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="toggle-row">
+            <span class="toggle-label">Symbols (!@#$%...)</span>
+            <input type="checkbox" id="include-symbols" checked>
+            <span class="toggle-switch"></span>
+          </label>
+        </div>
+
+        <!-- Exclude Characters -->
+        <div class="setting-group">
+          <label for="exclude-chars" class="setting-label">Exclude Characters</label>
+          <input type="text" id="exclude-chars" class="text-input" placeholder="e.g. 0Ol1I">
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="btn-generate" id="generate-password-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        Generate Password
+      </button>
+
+      <!-- Password History -->
+      <div class="history-section">
+        <div class="history-header">
+          <span class="history-title">Recent Passwords</span>
+          <button class="text-btn" id="clear-history">Clear</button>
+        </div>
+        <ul class="history-list" id="password-history"></ul>
+      </div>
+    </section>
+
+    <!-- Secret Key Generator Panel -->
+    <section id="secret-panel" class="panel">
+      <!-- Output Display -->
+      <div class="output-wrapper">
+        <div class="output-display secret-output" id="secret-output">
+          <span class="output-text mono" id="secret-text">Click Generate</span>
+          <div class="output-actions">
+            <button class="icon-btn copy-btn" id="copy-secret" title="Copy to clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+            <button class="icon-btn refresh-btn" id="regenerate-secret" title="Regenerate">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings">
+        <!-- Key Length -->
+        <div class="setting-group">
+          <div class="setting-header">
+            <label for="secret-length">Key Length (bytes)</label>
+            <span class="badge" id="secret-length-value">32</span>
+          </div>
+          <input type="range" id="secret-length" min="16" max="512" value="32" step="8" class="slider">
+          <div class="range-labels">
+            <span>16</span>
+            <span>512</span>
+          </div>
+        </div>
+
+        <!-- Encoding Format -->
+        <div class="setting-group">
+          <label class="setting-label">Encoding Format</label>
+          <div class="format-group">
+            <label class="format-option">
+              <input type="radio" name="encoding" value="hex" checked>
+              <span class="format-label">HEX</span>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="encoding" value="base64">
+              <span class="format-label">Base64</span>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="encoding" value="base64url">
+              <span class="format-label">Base64URL</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Key Info -->
+        <div class="key-info" id="key-info">
+          <div class="info-row">
+            <span class="info-label">Entropy</span>
+            <span class="info-value" id="key-entropy">256 bits</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Output Length</span>
+            <span class="info-value" id="key-output-length">64 chars</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="btn-generate" id="generate-secret-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Generate Secret Key
+      </button>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span id="toast-text">Copied!</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
